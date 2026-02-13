@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "moltbot-sandbox",
+  "name": "openclaw-ai",
   "main": "src/index.ts",
   "compatibility_date": "2025-05-06",
   "compatibility_flags": ["nodejs_compat"],
@@ -59,13 +59,30 @@
   "r2_buckets": [
     {
       "binding": "MOLTBOT_BUCKET",
-      "bucket_name": "moltbot-data",
+      "bucket_name": "openclaw-ai-bucket",
+    },
+  ],
+
+  // Custom domain
+  "routes": [
+    {
+      "pattern": "openclaw.bhavinkamani.com",
+      "custom_domain": true,
     },
   ],
 
   // Browser Rendering binding for CDP shim
   "browser": {
     "binding": "BROWSER",
+  },
+  // Non-secret environment variables
+  "vars": {
+    "R2_BUCKET_NAME": "openclaw-ai-bucket",
+    "CF_AI_GATEWAY_GATEWAY_ID": "openclaw-ai-gateway",
+    "CF_AI_GATEWAY_MODEL": "anthropic/claude-sonnet-4-5",
+    "CF_ACCESS_TEAM_DOMAIN": "bhavinkamani.cloudflareaccess.com",
+    "WORKER_URL": "https://openclaw.bhavinkamani.com",
+    "SANDBOX_SLEEP_AFTER": "10m"
   },
   // Note: CF_ACCOUNT_ID should be set via `wrangler secret put CF_ACCOUNT_ID`
   // Secrets to configure via `wrangler secret put`:
